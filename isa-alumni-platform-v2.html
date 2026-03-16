@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISA Alumni Connect — Master Sport Management International</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0D1B2A;
+    --blue:    #1B4F8A;
+    --blue2:   #1565C0;
+    --red:     #C0392B;
+    --gold:    #E8A317;
+    --gold2:   #FFC13A;
+    --light:   #F0F4FA;
+    --white:   #FFFFFF;
+    --gray:    #64748B;
+    --lgray:   #CBD5E1;
+    --border:  #DDE3EC;
+    --green:   #2E7D32;
+    --card-bg: #FFFFFF;
+    --text:    #0D1B2A;
+    --sub:     #475569;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); min-height: 100vh; }
+  #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(13,27,42,0.95); backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(232,163,23,0.3);
+    padding: 0 2rem; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .nav-logo-badge {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--red), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: white; letter-spacing: 1px;
+  }
+  .nav-logo-text { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--white); }
+  .nav-logo-sub { font-size: 10px; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; margin-top: -4px; }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-btn { padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+  .nav-btn-ghost { background: transparent; color: var(--lgray); }
+  .nav-btn-ghost:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+  .nav-btn-primary { background: var(--gold); color: var(--navy); font-weight: 700; }
+  .nav-btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; padding-top: 64px; min-height: 100vh; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ═══════════════════════════════════════
+     PAGE: LANDING
+  ═══════════════════════════════════════ */
+  #page-landing { background: var(--navy); position: relative; overflow: hidden; }
+  .hero { min-height: calc(100vh - 64px); display: flex; align-items: center; padding: 4rem 6vw; position: relative; }
+  .hero-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .hero-globe {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(27,79,138,0.5), rgba(13,27,42,0.1));
+    border: 1px solid rgba(27,79,138,0.3);
+  }
+  .hero-globe::before { content:''; position:absolute; inset:20px; border-radius:50%; border:1px solid rgba(232,163,23,0.15); }
+  .hero-globe::after  { content:''; position:absolute; inset:80px; border-radius:50%; border:1px solid rgba(232,163,23,0.1); }
+  .hero-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(232,163,23,0.15) 1px,transparent 1px); background-size:40px 40px; }
+  .hero-content { position:relative; z-index:1; max-width:640px; }
+  .hero-tag {
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(232,163,23,0.15); border:1px solid rgba(232,163,23,0.3);
+    color:var(--gold); padding:6px 14px; border-radius:100px;
+    font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:1.5rem;
+  }
+  .hero-tag::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--gold); }
+  h1.hero-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,8vw,7rem); line-height:0.95; letter-spacing:2px; margin-bottom:1.5rem; }
+  .hero-title span { color:var(--gold); display:block; }
+  .hero-desc { font-size:1.1rem; line-height:1.7; color:#94A3B8; margin-bottom:2.5rem; max-width:520px; }
+  .hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+  .btn-hero-primary {
+    padding:14px 28px; border-radius:10px; border:none; cursor:pointer;
+    background:var(--gold); color:var(--navy); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700;
+    transition:all 0.25s; display:flex; align-items:center; gap:8px;
+  }
+  .btn-hero-primary:hover { background:var(--gold2); transform:translateY(-2px); box-shadow:0 12px 30px rgba(232,163,23,0.35); }
+  .btn-hero-secondary {
+    padding:14px 28px; border-radius:10px; cursor:pointer;
+    background:transparent; color:var(--white); border:1px solid rgba(255,255,255,0.25);
+    font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500; transition:all 0.25s;
+  }
+  .btn-hero-secondary:hover { border-color:rgba(255,255,255,0.5); background:rgba(255,255,255,0.06); }
+  .hero-stats { display:flex; gap:2.5rem; margin-top:3.5rem; padding-top:2.5rem; border-top:1px solid rgba(255,255,255,0.1); }
+  .stat-item { text-align:left; }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.4rem; color:var(--gold); letter-spacing:1px; }
+  .stat-label { font-size:11px; color:var(--gray); text-transform:uppercase; letter-spacing:1px; margin-top:-4px; }
+
+  /* World map section */
+  .world-section { padding:4rem 6vw; border-top:1px solid rgba(255,255,255,0.08); text-align:center; }
+  .world-label { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:1rem; }
+  .world-title { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; margin-bottom:0.5rem; letter-spacing:2px; }
+  .world-sub { color:#94A3B8; margin-bottom:2.5rem; }
+  .world-map-wrap {
+    position:relative; max-width:900px; margin:0 auto;
+    background:rgba(27,79,138,0.08); border:1px solid rgba(27,79,138,0.2);
+    border-radius:20px; padding:3rem; overflow:hidden;
+  }
+  .world-map-svg { width:100%; opacity:0.6; }
+  .country-pings { position:absolute; inset:0; pointer-events:none; }
+  .ping { position:absolute; transform:translate(-50%,-50%); }
+  .ping-dot { width:10px; height:10px; border-radius:50%; background:var(--gold); position:relative; }
+  .ping-dot::before {
+    content:''; position:absolute; width:24px; height:24px; border-radius:50%;
+    border:2px solid var(--gold); top:-7px; left:-7px;
+    animation:pingAnim 2s ease-out infinite; opacity:0;
+  }
+  .ping-dot.blue-ping { background:var(--blue); }
+  .ping-dot.blue-ping::before { border-color:var(--blue); }
+  .ping-label {
+    position:absolute; left:14px; top:50%; transform:translateY(-50%);
+    background:rgba(13,27,42,0.9); border:1px solid rgba(232,163,23,0.3);
+    color:var(--gold); font-size:10px; font-weight:600; letter-spacing:0.5px;
+    padding:2px 7px; border-radius:4px; white-space:nowrap;
+  }
+  @keyframes pingAnim { 0%{transform:scale(0.5);opacity:0.8;} 100%{transform:scale(2.5);opacity:0;} }
+  .ping:nth-child(2) .ping-dot::before{animation-delay:0.4s}
+  .ping:nth-child(3) .ping-dot::before{animation-delay:0.8s}
+  .ping:nth-child(4) .ping-dot::before{animation-delay:1.2s}
+  .ping:nth-child(5) .ping-dot::before{animation-delay:1.6s}
+  .ping:nth-child(6) .ping-dot::before{animation-delay:2.0s}
+  .ping:nth-child(7) .ping-dot::before{animation-delay:2.4s}
+
+  /* Features */
+  .features-section { padding:5rem 6vw; }
+  .section-tag { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:0.5rem; }
+  .section-title { font-family:'Bebas Neue',sans-serif; font-size:3rem; letter-spacing:2px; margin-bottom:0.5rem; }
+  .section-sub { color:#94A3B8; max-width:500px; margin-bottom:3rem; line-height:1.6; }
+  .features-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+  .feature-card {
+    background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+    border-radius:16px; padding:1.75rem; transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .feature-card:hover { background:rgba(255,255,255,0.07); border-color:rgba(232,163,23,0.3); transform:translateY(-4px); }
+  .feature-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:1rem; }
+  .feature-icon.red   { background:rgba(192,57,43,0.2); }
+  .feature-icon.blue  { background:rgba(27,79,138,0.25); }
+  .feature-icon.gold  { background:rgba(232,163,23,0.2); }
+  .feature-icon.green { background:rgba(46,125,50,0.2); }
+  .feature-title { font-weight:700; font-size:1rem; margin-bottom:0.4rem; }
+  .feature-desc { font-size:13px; color:#94A3B8; line-height:1.6; }
+
+  /* ═══════════════════════════════════════
+     PAGE: AUTH
+  ═══════════════════════════════════════ */
+  #page-auth { background:var(--navy); display:none; min-height:100vh; align-items:center; justify-content:center; padding:5rem 1rem 2rem; }
+  #page-auth.active { display:flex; }
+  .auth-wrap { width:100%; max-width:480px; }
+  .auth-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:20px; padding:2.5rem; backdrop-filter:blur(20px); }
+  .auth-logo { text-align:center; margin-bottom:2rem; }
+  .auth-badge { width:56px; height:56px; border-radius:14px; background:linear-gradient(135deg,var(--red),var(--blue)); display:inline-flex; align-items:center; justify-content:center; font-family:'Bebas Neue',sans-serif; font-size:20px; color:white; margin-bottom:0.75rem; }
+  .auth-title { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:2px; }
+  .auth-sub { font-size:13px; color:var(--gray); margin-top:4px; }
+  .auth-tabs { display:flex; background:rgba(255,255,255,0.06); border-radius:10px; padding:4px; margin-bottom:1.75rem; }
+  .auth-tab { flex:1; padding:8px; border-radius:7px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; background:transparent; color:var(--gray); transition:all 0.2s; }
+  .auth-tab.active { background:var(--white); color:var(--navy); }
+  .auth-form { display:none; flex-direction:column; gap:14px; }
+  .auth-form.active { display:flex; }
+  label.form-label { font-size:12px; font-weight:600; color:var(--lgray); letter-spacing:0.5px; text-transform:uppercase; display:block; margin-bottom:4px; }
+  .form-input { width:100%; padding:11px 14px; border-radius:10px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.12); color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s; }
+  .form-input:focus { border-color:var(--gold); background:rgba(255,255,255,0.1); }
+  .form-input::placeholder { color:rgba(255,255,255,0.3); }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  select.form-input option { background:var(--navy); color:var(--white); }
+  .btn-auth { padding:13px; border-radius:10px; border:none; cursor:pointer; background:var(--gold); color:var(--navy); font-family:'DM Sans',sans-serif; font-size:15px; font-weight:700; margin-top:6px; transition:all 0.25s; }
+  .btn-auth:hover { background:var(--gold2); transform:translateY(-1px); }
+  .auth-divider { text-align:center; color:var(--gray); font-size:12px; position:relative; }
+  .auth-divider::before,.auth-divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:rgba(255,255,255,0.1); }
+  .auth-divider::before{left:0}.auth-divider::after{right:0}
+  .btn-social { padding:11px; border-radius:10px; border:1px solid rgba(255,255,255,0.12); background:transparent; color:var(--white); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:500; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.2s; }
+  .btn-social:hover { background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.25); }
+
+  /* ═══════════════════════════════════════
+     PAGE: DASHBOARD
+  ═══════════════════════════════════════ */
+  #page-dashboard { background:var(--light); color:var(--text); min-height:100vh; }
+  .dashboard-layout { display:flex; min-height:calc(100vh - 64px); }
+  .sidebar { width:240px; background:var(--navy); flex-shrink:0; padding:1.5rem 0; border-right:1px solid rgba(255,255,255,0.08); position:sticky; top:64px; height:calc(100vh - 64px); overflow-y:auto; }
+  .sidebar-section { padding:0 1rem; margin-bottom:1.5rem; }
+  .sidebar-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:rgba(255,255,255,0.35); padding:0 0.5rem; margin-bottom:0.4rem; }
+  .sidebar-item { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px; cursor:pointer; font-size:13.5px; font-weight:500; color:rgba(255,255,255,0.6); transition:all 0.2s; margin-bottom:2px; }
+  .sidebar-item:hover { background:rgba(255,255,255,0.07); color:rgba(255,255,255,0.9); }
+  .sidebar-item.active { background:rgba(232,163,23,0.15); color:var(--gold); }
+  .sidebar-item span.icon { font-size:16px; }
+  .main-content { flex:1; padding:2rem; overflow-x:hidden; }
+  .dash-header { margin-bottom:2rem; }
+  .dash-greeting { font-family:'Bebas Neue',sans-serif; font-size:2rem; letter-spacing:1px; color:var(--navy); }
+  .dash-greeting span { color:var(--blue); }
+  .dash-sub { color:var(--sub); font-size:14px; margin-top:2px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin-bottom:2rem; }
+  .kpi-card { background:var(--white); border-radius:14px; padding:1.25rem 1.5rem; border:1px solid var(--border); box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+  .kpi-label { font-size:11px; font-weight:600; color:var(--sub); text-transform:uppercase; letter-spacing:0.5px; }
+  .kpi-value { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:1px; color:var(--navy); margin:2px 0; }
+  .kpi-badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:100px; display:inline-block; }
+  .kpi-badge.up   { background:#DCFCE7; color:var(--green); }
+  .kpi-badge.gold { background:#FEF9C3; color:#B45309; }
+  .dash-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+  .dash-card { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+  .dash-card-header { padding:1.2rem 1.5rem; border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
+  .dash-card-title { font-weight:700; font-size:15px; color:var(--navy); }
+  .dash-card-body { padding:1.25rem 1.5rem; }
+  .btn-sm { padding:6px 12px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; border:none; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+  .btn-sm-outline { background:transparent; border:1px solid var(--border); color:var(--sub); }
+  .btn-sm-outline:hover { border-color:var(--blue); color:var(--blue); }
+  .btn-sm-primary { background:var(--navy); color:var(--white); }
+  .btn-sm-primary:hover { background:var(--blue); }
+  .alumni-list { display:flex; flex-direction:column; gap:12px; }
+  .alumni-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border-radius:10px; cursor:pointer; transition:background 0.2s; border:1px solid transparent; }
+  .alumni-item:hover { background:var(--light); border-color:var(--border); }
+  .alumni-avatar { width:40px; height:40px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; color:white; }
+  .alumni-info { flex:1; min-width:0; }
+  .alumni-name { font-weight:600; font-size:14px; color:var(--navy); }
+  .alumni-meta { font-size:12px; color:var(--sub); }
+  .alumni-country { font-size:12px; background:var(--light); padding:2px 8px; border-radius:100px; color:var(--sub); font-weight:500; }
+  .campaign-item { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+  .campaign-item:last-child { border-bottom:none; }
+  .campaign-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+  .campaign-info { flex:1; }
+  .campaign-name { font-weight:600; font-size:14px; color:var(--navy); }
+  .campaign-meta { font-size:12px; color:var(--sub); margin-top:1px; }
+  .progress-bar { height:4px; background:var(--light); border-radius:2px; margin-top:6px; }
+  .progress-fill { height:100%; border-radius:2px; background:var(--blue); }
+
+  /* Retro-planning widget in dashboard */
+  .retro-widget { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.06); margin-top:1.5rem; }
+  .retro-phases { display:flex; overflow-x:auto; padding:1.5rem; gap:12px; }
+  .retro-phase {
+    flex-shrink:0; width:160px; border-radius:12px; padding:1rem;
+    border:2px solid var(--border); background:var(--light); position:relative;
+  }
+  .retro-phase.current { border-color:var(--gold); background:rgba(232,163,23,0.06); }
+  .retro-phase.done    { border-color:var(--green); background:rgba(46,125,50,0.05); }
+  .retro-phase.future  { opacity:0.55; }
+  .retro-phase-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--sub); margin-bottom:4px; }
+  .retro-phase-name { font-weight:700; font-size:13px; color:var(--navy); margin-bottom:6px; }
+  .retro-phase-date { font-size:11px; color:var(--sub); }
+  .retro-phase-badge { font-size:10px; font-weight:700; padding:2px 7px; border-radius:100px; display:inline-block; margin-top:6px; }
+  .retro-phase-badge.active  { background:#DCFCE7; color:var(--green); }
+  .retro-phase-badge.current { background:#FEF9C3; color:#B45309; }
+  .retro-phase-badge.planned { background:#DBEAFE; color:var(--blue); }
+
+  /* ═══════════════════════════════════════
+     PAGE: DIRECTORY
+  ═══════════════════════════════════════ */
+  #page-directory { background:var(--light); color:var(--text); min-height:100vh; }
+  .dir-header { background:var(--navy); padding:3rem 6vw 2rem; }
+  .dir-title { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px; color:var(--white); }
+  .dir-sub { color:#94A3B8; font-size:14px; margin-top:4px; }
+  .search-bar-wrap { margin-top:1.5rem; display:flex; gap:10px; flex-wrap:wrap; }
+  .search-input-wrap { flex:1; min-width:240px; position:relative; }
+  .search-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:rgba(255,255,255,0.4); font-size:16px; }
+  .search-input { width:100%; padding:12px 14px 12px 40px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:all 0.2s; }
+  .search-input:focus { border-color:var(--gold); background:rgba(255,255,255,0.15); }
+  .search-input::placeholder { color:rgba(255,255,255,0.35); }
+  .filter-select { padding:12px 14px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.15); border-radius:10px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; cursor:pointer; }
+  .filter-select option { background:var(--navy); }
+  .dir-content { padding:2rem 6vw; }
+  .dir-filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .filter-chip { padding:6px 14px; border-radius:100px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid var(--border); background:var(--white); color:var(--sub); transition:all 0.2s; }
+  .filter-chip.active { background:var(--navy); color:var(--white); border-color:var(--navy); }
+  .dir-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.25rem; }
+  .dir-empty { text-align:center; padding:4rem 2rem; color:var(--sub); }
+  .dir-empty-icon { font-size:3rem; margin-bottom:1rem; }
+  .dir-empty-title { font-weight:700; font-size:1.1rem; color:var(--navy); margin-bottom:0.5rem; }
+  .dir-empty-desc { font-size:14px; line-height:1.6; }
+  .dir-card { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; transition:all 0.25s; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+  .dir-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.1); transform:translateY(-3px); border-color:var(--blue); }
+  .dir-card-banner { height:72px; }
+  .dir-card-body { padding:0 1.2rem 1.2rem; margin-top:-28px; }
+  .dir-avatar { width:56px; height:56px; border-radius:50%; border:3px solid var(--white); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px; color:white; margin-bottom:8px; }
+  .dir-name { font-weight:700; font-size:15px; color:var(--navy); }
+  .dir-role { font-size:12px; color:var(--sub); margin-top:1px; }
+  .dir-tags { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .tag { font-size:11px; font-weight:600; padding:3px 9px; border-radius:100px; background:var(--light); color:var(--sub); border:1px solid var(--border); }
+  .tag.country { background:rgba(27,79,138,0.08); color:var(--blue); border-color:rgba(27,79,138,0.2); }
+  .tag.promo   { background:rgba(232,163,23,0.1); color:#B45309; border-color:rgba(232,163,23,0.25); }
+  .tag.stage   { background:rgba(46,125,50,0.08); color:var(--green); border-color:rgba(46,125,50,0.2); }
+  .dir-stage-info { margin-top:10px; padding:8px 10px; background:rgba(46,125,50,0.06); border:1px solid rgba(46,125,50,0.15); border-radius:8px; font-size:11px; color:var(--green); }
+  .dir-stage-info strong { font-weight:700; }
+  .dir-card-footer { padding:10px 1.2rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .connect-btn { padding:6px 14px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer; border:1px solid var(--blue); color:var(--blue); background:transparent; transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+  .connect-btn:hover { background:var(--blue); color:var(--white); }
+
+  /* ═══════════════════════════════════════
+     PAGE: STAGES (BOURSE AUX STAGES)
+  ═══════════════════════════════════════ */
+  #page-stages { background:var(--light); color:var(--text); min-height:100vh; }
+  .stages-header { background:linear-gradient(135deg,var(--navy),var(--blue)); padding:3rem 6vw 2.5rem; }
+  .stages-title { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px; color:var(--white); }
+  .stages-sub { color:#94A3B8; font-size:14px; margin-top:4px; max-width:600px; line-height:1.6; }
+  .stages-search-bar { margin-top:1.5rem; display:flex; gap:10px; flex-wrap:wrap; }
+  .stages-content { padding:2rem 6vw; }
+  .stages-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:12px; }
+  .stages-count { font-size:14px; color:var(--sub); }
+  .btn-add-stage { padding:10px 20px; border-radius:10px; background:var(--gold); color:var(--navy); border:none; font-weight:700; font-size:14px; cursor:pointer; font-family:'DM Sans',sans-serif; display:flex; align-items:center; gap:6px; transition:all 0.2s; }
+  .btn-add-stage:hover { background:var(--gold2); transform:translateY(-1px); }
+  .stages-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.25rem; }
+  .stage-card {
+    background:var(--white); border-radius:16px; border:1px solid var(--border);
+    overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.06); transition:all 0.25s;
+  }
+  .stage-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.1); transform:translateY(-2px); }
+  .stage-card-header { padding:1.25rem; border-bottom:1px solid var(--border); }
+  .stage-company { font-weight:700; font-size:16px; color:var(--navy); margin-bottom:4px; }
+  .stage-poste { font-size:13px; color:var(--blue); font-weight:600; }
+  .stage-meta { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .stage-tag { font-size:11px; font-weight:600; padding:3px 9px; border-radius:100px; }
+  .stage-tag.pays   { background:rgba(27,79,138,0.08); color:var(--blue); border:1px solid rgba(27,79,138,0.2); }
+  .stage-tag.annee  { background:rgba(232,163,23,0.1); color:#B45309; border:1px solid rgba(232,163,23,0.25); }
+  .stage-tag.sector { background:rgba(46,125,50,0.08); color:var(--green); border:1px solid rgba(46,125,50,0.2); }
+  .stage-card-body { padding:1.25rem; }
+  .stage-desc { font-size:13px; color:var(--sub); line-height:1.6; margin-bottom:1rem; }
+  .stage-referent-box {
+    background:var(--light); border-radius:10px; padding:12px;
+    border:1px solid var(--border);
+  }
+  .stage-referent-label { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--sub); margin-bottom:8px; }
+  .stage-referent-info { display:flex; align-items:center; gap:10px; }
+  .stage-referent-avatar { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px; color:white; flex-shrink:0; }
+  .stage-referent-name { font-weight:600; font-size:13px; color:var(--navy); }
+  .stage-referent-sub  { font-size:11px; color:var(--sub); margin-top:1px; }
+  .stage-card-footer { padding:0.875rem 1.25rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .stage-alumni-link { font-size:12px; color:var(--blue); font-weight:600; cursor:pointer; }
+  .stage-alumni-link:hover { text-decoration:underline; }
+  .btn-contact-referent { padding:7px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; background:var(--navy); color:var(--white); border:none; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+  .btn-contact-referent:hover { background:var(--blue); }
+  .stages-empty { text-align:center; padding:4rem 2rem; color:var(--sub); }
+  .stages-empty-icon { font-size:3rem; margin-bottom:1rem; }
+  .stages-empty-title { font-weight:700; font-size:1.1rem; color:var(--navy); margin-bottom:0.5rem; }
+  .stages-empty-desc { font-size:14px; line-height:1.6; max-width:500px; margin:0 auto; }
+  /* How it works banner */
+  .stages-howto { background:rgba(27,79,138,0.06); border:1px solid rgba(27,79,138,0.15); border-radius:16px; padding:1.5rem 2rem; margin-bottom:2rem; }
+  .stages-howto-title { font-weight:700; font-size:15px; color:var(--navy); margin-bottom:1rem; }
+  .stages-howto-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+  .howto-step { display:flex; align-items:flex-start; gap:10px; }
+  .howto-num { width:28px; height:28px; border-radius:50%; background:var(--navy); color:var(--gold); font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .howto-text { font-size:13px; color:var(--sub); line-height:1.5; }
+  .howto-text strong { color:var(--navy); font-weight:600; }
+
+  /* ═══════════════════════════════════════
+     PAGE: CAMPAIGNS
+  ═══════════════════════════════════════ */
+  #page-campaigns { background:var(--light); color:var(--text); min-height:100vh; }
+  .camp-header { background:var(--navy); padding:3rem 6vw 2rem; }
+  .camp-title { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; letter-spacing:2px; color:var(--white); }
+  .camp-sub { color:#94A3B8; font-size:14px; margin-top:4px; }
+  .camp-content { padding:2rem 6vw; }
+  .camp-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:12px; }
+  .btn-create { padding:10px 20px; border-radius:10px; background:var(--gold); color:var(--navy); border:none; font-weight:700; font-size:14px; cursor:pointer; font-family:'DM Sans',sans-serif; display:flex; align-items:center; gap:6px; transition:all 0.2s; }
+  .btn-create:hover { background:var(--gold2); transform:translateY(-1px); }
+  .camp-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1.25rem; }
+  .camp-card { background:var(--white); border-radius:16px; border:1px solid var(--border); overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.06); transition:all 0.25s; }
+  .camp-card:hover { box-shadow:0 8px 30px rgba(0,0,0,0.1); }
+  .camp-card-top { padding:1.25rem; border-bottom:1px solid var(--border); }
+  .camp-card-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px; }
+  .camp-name { font-weight:700; font-size:15px; color:var(--navy); }
+  .status-badge { font-size:11px; font-weight:700; padding:3px 10px; border-radius:100px; }
+  .status-active  { background:#DCFCE7; color:var(--green); }
+  .status-draft   { background:var(--light); color:var(--gray); }
+  .status-planned { background:#DBEAFE; color:var(--blue); }
+  .camp-desc { font-size:13px; color:var(--sub); line-height:1.5; margin-bottom:12px; }
+  .camp-targets { display:flex; gap:6px; flex-wrap:wrap; }
+  .camp-card-stats { display:grid; grid-template-columns:repeat(3,1fr); padding:1rem 1.25rem; gap:0.5rem; background:var(--light); }
+  .cstat { text-align:center; }
+  .cstat-val { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--navy); letter-spacing:0.5px; }
+  .cstat-label { font-size:10px; color:var(--sub); text-transform:uppercase; letter-spacing:0.5px; }
+  .camp-card-footer { padding:0.75rem 1.25rem; display:flex; justify-content:space-between; align-items:center; }
+  .camp-date { font-size:12px; color:var(--sub); }
+  .btn-camp { padding:7px 14px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; border:none; }
+  .btn-camp-blue { background:var(--navy); color:var(--white); }
+  .btn-camp-blue:hover { background:var(--blue); }
+  /* Timeline retro-planning dans campaigns */
+  .retro-banner { background:rgba(232,163,23,0.07); border:1px solid rgba(232,163,23,0.2); border-radius:16px; padding:1.5rem 2rem; margin-bottom:2rem; }
+  .retro-banner-title { font-weight:700; color:var(--navy); font-size:15px; margin-bottom:1rem; display:flex; align-items:center; gap:8px; }
+  .retro-timeline { display:flex; gap:0; overflow-x:auto; padding-bottom:4px; }
+  .retro-step { flex:1; min-width:120px; position:relative; text-align:center; }
+  .retro-step::before { content:''; position:absolute; top:14px; left:50%; right:-50%; height:2px; background:var(--border); z-index:0; }
+  .retro-step:last-child::before { display:none; }
+  .retro-dot { width:28px; height:28px; border-radius:50%; background:var(--border); border:3px solid var(--white); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; position:relative; z-index:1; color:var(--sub); }
+  .retro-dot.done    { background:var(--green); color:white; }
+  .retro-dot.current { background:var(--gold); color:var(--navy); }
+  .retro-step-label  { font-size:10px; color:var(--sub); margin-top:6px; line-height:1.4; }
+  .retro-step-date   { font-size:9px; color:var(--lgray); }
+
+  /* Modal */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2000; display:none; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+  .modal-overlay.open { display:flex; }
+  .modal { background:var(--white); border-radius:20px; width:90%; max-width:560px; max-height:90vh; overflow-y:auto; box-shadow:0 24px 80px rgba(0,0,0,0.25); animation:modalIn 0.3s ease; }
+  @keyframes modalIn { from{transform:scale(0.95);opacity:0} to{transform:scale(1);opacity:1} }
+  .modal-header { padding:1.5rem; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .modal-title { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; color:var(--navy); letter-spacing:1px; }
+  .modal-close { width:32px; height:32px; border-radius:8px; border:1px solid var(--border); background:transparent; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center; color:var(--sub); }
+  .modal-close:hover { background:var(--light); }
+  .modal-body { padding:1.5rem; display:flex; flex-direction:column; gap:14px; }
+  label.modal-label { font-size:12px; font-weight:600; color:var(--sub); text-transform:uppercase; letter-spacing:0.5px; display:block; margin-bottom:4px; }
+  .modal-input { width:100%; padding:10px 13px; border-radius:9px; border:1px solid var(--border); background:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; color:var(--text); outline:none; transition:border-color 0.2s; }
+  .modal-input:focus { border-color:var(--blue); }
+  textarea.modal-input { resize:vertical; min-height:80px; }
+  .modal-footer { padding:1rem 1.5rem; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:10px; }
+  .btn-modal-cancel { padding:9px 18px; border-radius:9px; border:1px solid var(--border); background:transparent; color:var(--sub); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:500; }
+  .btn-modal-submit { padding:9px 18px; border-radius:9px; border:none; background:var(--navy); color:var(--white); cursor:pointer; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700; transition:all 0.2s; }
+  .btn-modal-submit:hover { background:var(--blue); }
+
+  /* Toast */
+  .toast { position:fixed; bottom:24px; right:24px; z-index:9999; background:var(--navy); color:var(--white); padding:12px 20px; border-radius:10px; font-size:14px; font-weight:500; border-left:4px solid var(--gold); box-shadow:0 8px 30px rgba(0,0,0,0.25); transform:translateY(80px); opacity:0; transition:all 0.35s; }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  /* Responsive */
+  @media(max-width:900px){ .kpi-grid{grid-template-columns:repeat(2,1fr)} .dash-grid{grid-template-columns:1fr} .sidebar{display:none} .hero-globe{display:none} }
+  @media(max-width:600px){ .kpi-grid{grid-template-columns:1fr 1fr} .hero-stats{gap:1.5rem} .form-row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <div class="nav-logo" onclick="showPage('landing')">
+    <div class="nav-logo-badge">ISA</div>
+    <div>
+      <div class="nav-logo-text">Alumni Connect</div>
+      <div class="nav-logo-sub">Master Sport International</div>
+    </div>
+  </div>
+  <div class="nav-links" id="nav-links">
+    <button class="nav-btn nav-btn-ghost" onclick="showPage('directory')">🔍 Annuaire</button>
+    <button class="nav-btn nav-btn-ghost" onclick="showPage('stages')">💼 Stages</button>
+    <button class="nav-btn nav-btn-ghost" onclick="showPage('campaigns')">📢 Campagnes</button>
+    <button class="nav-btn nav-btn-ghost" id="nav-dashboard-btn" style="display:none" onclick="showPage('dashboard')">📊 Dashboard</button>
+    <button class="nav-btn nav-btn-primary" id="nav-login-btn" onclick="showPage('auth')">Connexion</button>
+    <button class="nav-btn nav-btn-ghost" id="nav-logout-btn" style="display:none" onclick="logout()">Déconnexion</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     PAGE: LANDING
+═══════════════════════════════ -->
+<div id="page-landing" class="page active">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-dots"></div>
+      <div class="hero-globe"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">🌍 Réseau alumni mondial · Campagne Mars 2026</div>
+      <h1 class="hero-title">MASTER ISA<span>ALUMNI CONNECT</span></h1>
+      <p class="hero-desc">La plateforme officielle pour retrouver, connecter et mobiliser tous les anciens étudiants du Master ISA, partout dans le monde — sans frontières, sans discrimination.</p>
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="showPage('auth')">✨ Rejoindre le réseau</button>
+        <button class="btn-hero-secondary" onclick="showPage('stages')">💼 Voir les stages</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num" id="stat-alumni">0</div><div class="stat-label">Alumni inscrits</div></div>
+        <div class="stat-item"><div class="stat-num" id="stat-pays">0</div><div class="stat-label">Pays représentés</div></div>
+        <div class="stat-item"><div class="stat-num">6</div><div class="stat-label">Campagnes actives</div></div>
+        <div class="stat-item"><div class="stat-num" id="stat-stages">0</div><div class="stat-label">Stages référencés</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="world-section">
+    <div class="world-label">Présence mondiale</div>
+    <div class="world-title">UNE COMMUNAUTÉ SANS FRONTIÈRES</div>
+    <p class="world-sub">Nos alumni sont présents sur tous les continents. Aucun pays n'est exclu du réseau ISA. La campagne de recrutement est en cours.</p>
+    <div class="world-map-wrap">
+      <svg class="world-map-svg" viewBox="0 0 900 450" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M420 120 L460 110 L480 125 L470 145 L450 150 L430 140 Z" fill="rgba(27,79,138,0.4)"/>
+        <path d="M440 165 L470 160 L490 190 L480 240 L455 260 L430 240 L425 200 L435 175 Z" fill="rgba(27,79,138,0.35)"/>
+        <path d="M490 100 L600 90 L650 120 L640 160 L580 175 L520 165 L490 145 Z" fill="rgba(27,79,138,0.4)"/>
+        <path d="M660 130 L672 125 L675 140 L665 145 Z" fill="rgba(27,79,138,0.5)"/>
+        <path d="M150 130 L210 120 L225 160 L210 200 L195 230 L175 220 L160 190 L145 160 Z" fill="rgba(27,79,138,0.4)"/>
+        <path d="M185 240 L210 235 L215 280 L200 320 L182 310 L178 270 Z" fill="rgba(27,79,138,0.35)"/>
+        <path d="M650 270 L710 265 L720 300 L695 315 L660 305 L645 285 Z" fill="rgba(27,79,138,0.35)"/>
+        <line x1="0" y1="225" x2="900" y2="225" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <line x1="450" y1="0" x2="450" y2="450" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+        <ellipse cx="450" cy="225" rx="430" ry="210" stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none"/>
+      </svg>
+      <div class="country-pings">
+        <div class="ping" style="left:47%;top:30%"><div class="ping-dot"></div><span class="ping-label">France</span></div>
+        <div class="ping" style="left:72%;top:30%"><div class="ping-dot blue-ping"></div><span class="ping-label">Japon</span></div>
+        <div class="ping" style="left:49%;top:55%"><div class="ping-dot"></div><span class="ping-label">Cameroun</span></div>
+        <div class="ping" style="left:44%;top:52%"><div class="ping-dot blue-ping"></div><span class="ping-label">Sénégal</span></div>
+        <div class="ping" style="left:22%;top:55%"><div class="ping-dot"></div><span class="ping-label">Colombie</span></div>
+        <div class="ping" style="left:54%;top:53%"><div class="ping-dot blue-ping"></div><span class="ping-label">Côte d'Ivoire</span></div>
+        <div class="ping" style="left:28%;top:42%"><div class="ping-dot"></div><span class="ping-label">Canada</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="section-tag">Fonctionnalités</div>
+    <div class="section-title">TOUT CE DONT VOUS AVEZ BESOIN</div>
+    <p class="section-sub">Une plateforme complète pour retrouver, connecter et mobiliser les alumni ISA dans le monde entier.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon red">🔍</div>
+        <div class="feature-title">Annuaire mondial</div>
+        <div class="feature-desc">Retrouvez tous les anciens étudiants ISA par pays (40+ pays), promotion, secteur d'activité. Filtres avancés.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">💼</div>
+        <div class="feature-title">Bourse aux stages</div>
+        <div class="feature-desc">Chaque alumni partage ses expériences de stage : entreprise, poste, description, et le contact du référent pour aider les futurs étudiants.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">📢</div>
+        <div class="feature-title">Campagnes de recherche</div>
+        <div class="feature-desc">Lancez des campagnes ciblées pour retrouver et contacter des alumni introuvables — par pays, promo, secteur.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon green">📊</div>
+        <div class="feature-title">Tableau de bord</div>
+        <div class="feature-desc">Suivez en temps réel les statistiques du réseau, l'avancement du rétro-planning et les KPIs de la campagne.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon red">🌍</div>
+        <div class="feature-title">Zéro discrimination</div>
+        <div class="feature-desc">Aucun pays exclu. Chaque alumni ISA peut rejoindre le réseau, quelle que soit sa nationalité ou localisation.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon blue">🔗</div>
+        <div class="feature-title">Mise en relation directe</div>
+        <div class="feature-desc">Contactez directement un alumni ou son référent de stage. Construisez votre réseau professionnel dès le master.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE: AUTH
+═══════════════════════════════ -->
+<div id="page-auth" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div><div class="auth-badge">ISA</div></div>
+        <div class="auth-title">ALUMNI CONNECT</div>
+        <div class="auth-sub">Master Sport Management International</div>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Connexion</button>
+        <button class="auth-tab" onclick="switchAuthTab('register')">Créer un compte</button>
+      </div>
+      <!-- LOGIN -->
+      <form class="auth-form active" id="form-login" onsubmit="handleLogin(event)">
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="login-email" placeholder="votre@email.com" required>
+        </div>
+        <div>
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-auth">Se connecter →</button>
+        <div class="auth-divider">ou</div>
+        <button type="button" class="btn-social" onclick="demoLogin()">🎓 Connexion démo (accès immédiat)</button>
+      </form>
+      <!-- REGISTER -->
+      <form class="auth-form" id="form-register" onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div><label class="form-label">Prénom</label><input type="text" class="form-input" id="reg-first" placeholder="Marie" required></div>
+          <div><label class="form-label">Nom</label><input type="text" class="form-input" id="reg-last" placeholder="Dupont" required></div>
+        </div>
+        <div>
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="reg-email" placeholder="votre@email.com" required>
+        </div>
+        <div>
+          <label class="form-label">Année de promotion</label>
+          <select class="form-input" id="reg-promo">
+            <option value="">Sélectionner...</option>
+            <option>2024-2026</option><option>2023-2025</option><option>2022-2024</option>
+            <option>2021-2023</option><option>2020-2022</option><option>2019-2021</option>
+            <option>2018-2020</option><option>2017-2019</option><option>2016-2018</option>
+            <option>2015 et avant</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Pays actuel de résidence</label>
+          <select class="form-input" id="reg-country">
+            <option value="">Sélectionner un pays...</option>
+            <optgroup label="Europe">
+              <option>France</option><option>Allemagne</option><option>Espagne</option>
+              <option>Italie</option><option>Portugal</option><option>Belgique</option>
+              <option>Pays-Bas</option><option>Suisse</option><option>Royaume-Uni</option>
+              <option>Suède</option><option>Pologne</option>
+            </optgroup>
+            <optgroup label="Afrique">
+              <option>Cameroun</option><option>Sénégal</option><option>Côte d'Ivoire</option>
+              <option>Maroc</option><option>Algérie</option><option>Tunisie</option>
+              <option>Mali</option><option>Guinée</option><option>Congo</option>
+              <option>Madagascar</option><option>Burkina Faso</option>
+              <option>Ghana</option><option>Nigéria</option><option>Afrique du Sud</option>
+            </optgroup>
+            <optgroup label="Asie">
+              <option>Japon</option><option>Corée du Sud</option><option>Chine</option>
+              <option>Inde</option><option>Vietnam</option><option>Thaïlande</option>
+              <option>Qatar</option><option>Émirats Arabes Unis</option>
+            </optgroup>
+            <optgroup label="Amériques">
+              <option>États-Unis</option><option>Canada</option><option>Brésil</option>
+              <option>Colombie</option><option>Mexique</option><option>Argentine</option>
+              <option>Chili</option><option>Pérou</option>
+            </optgroup>
+            <optgroup label="Océanie">
+              <option>Australie</option><option>Nouvelle-Zélande</option>
+            </optgroup>
+            <option value="Autre">Autre pays</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Poste actuel</label>
+          <input type="text" class="form-input" id="reg-job" placeholder="Directeur sportif, Agent FIFA...">
+        </div>
+        <div>
+          <label class="form-label">Secteur d'activité</label>
+          <select class="form-input" id="reg-sector">
+            <option value="sport">Sport management</option>
+            <option value="agent">Agent sportif</option>
+            <option value="media">Médias sportifs</option>
+            <option value="fede">Fédérations / Institutions</option>
+            <option value="marketing">Marketing sport</option>
+            <option value="evenement">Événementiel sportif</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Mot de passe</label>
+          <input type="password" class="form-input" id="reg-password" placeholder="8 caractères minimum" required>
+        </div>
+        <button type="submit" class="btn-auth">Créer mon profil alumni ✨</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE: DASHBOARD
+═══════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Navigation</div>
+        <div class="sidebar-item active" onclick="showPage('dashboard')"><span class="icon">📊</span> Vue d'ensemble</div>
+        <div class="sidebar-item" onclick="showPage('directory')"><span class="icon">🔍</span> Annuaire alumni</div>
+        <div class="sidebar-item" onclick="showPage('stages')"><span class="icon">💼</span> Bourse aux stages</div>
+        <div class="sidebar-item" onclick="showPage('campaigns')"><span class="icon">📢</span> Campagnes</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Mon compte</div>
+        <div class="sidebar-item"><span class="icon">👤</span> Mon profil</div>
+        <div class="sidebar-item"><span class="icon">💬</span> Messages</div>
+        <div class="sidebar-item"><span class="icon">🔔</span> Notifications</div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Admin</div>
+        <div class="sidebar-item"><span class="icon">📋</span> Modération</div>
+        <div class="sidebar-item" onclick="logout()"><span class="icon">🚪</span> Déconnexion</div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="dash-header">
+        <div class="dash-greeting">Bonjour, <span id="dash-username">Alumni</span> 👋</div>
+        <div class="dash-sub">Campagne de recrutement alumni en cours — Phase 1 · Semaine du 16 mars 2026</div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Alumni inscrits</div>
+          <div class="kpi-value" id="dash-kpi-alumni">0</div>
+          <span class="kpi-badge gold">Campagne en cours</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pays représentés</div>
+          <div class="kpi-value" id="dash-kpi-pays">0</div>
+          <span class="kpi-badge gold">🌍 Objectif : tous</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Campagnes actives</div>
+          <div class="kpi-value">4</div>
+          <span class="kpi-badge up">Phase 1 lancée</span>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Stages référencés</div>
+          <div class="kpi-value" id="dash-kpi-stages">0</div>
+          <span class="kpi-badge gold">À compléter</span>
+        </div>
+      </div>
+
+      <!-- Retro-planning widget -->
+      <div class="retro-widget">
+        <div class="dash-card-header">
+          <div class="dash-card-title">📅 Rétro-planning — Campagne Alumni Mars → Mai 2026</div>
+          <button class="btn-sm btn-sm-primary" onclick="showPage('campaigns')">Détails</button>
+        </div>
+        <div style="padding:1.25rem 1.5rem;">
+          <div class="retro-timeline">
+            <div class="retro-step">
+              <div class="retro-dot current">S1</div>
+              <div class="retro-step-label">Phase 1<br>Identification</div>
+              <div class="retro-step-date">16-22 mars</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S2</div>
+              <div class="retro-step-label">Phase 1-2<br>Cartographie</div>
+              <div class="retro-step-date">23-29 mars</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S3</div>
+              <div class="retro-step-label">Phase 2<br>Sensibilisation</div>
+              <div class="retro-step-date">30 mars-5 avr</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S4</div>
+              <div class="retro-step-label">Phase 2<br>1ère relance</div>
+              <div class="retro-step-date">6-12 avr</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S5</div>
+              <div class="retro-step-label">Phase 3<br>Mobilisation</div>
+              <div class="retro-step-date">13-19 avr</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S6</div>
+              <div class="retro-step-label">Phase 3<br>Webinaires</div>
+              <div class="retro-step-date">20-26 avr</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S7</div>
+              <div class="retro-step-label">Phase 4<br>Forum étudiant</div>
+              <div class="retro-step-date">27 avr-3 mai</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S8</div>
+              <div class="retro-step-label">Phase 4<br>Activation</div>
+              <div class="retro-step-date">4-10 mai</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S9</div>
+              <div class="retro-step-label">Phase 5<br>Bilan KPIs</div>
+              <div class="retro-step-date">11-17 mai</div>
+            </div>
+            <div class="retro-step">
+              <div class="retro-dot">S10</div>
+              <div class="retro-step-label">Phase 6<br>Fidélisation</div>
+              <div class="retro-step-date">18-25 mai</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid" style="margin-top:1.5rem">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Derniers alumni inscrits</div>
+            <button class="btn-sm btn-sm-outline" onclick="showPage('directory')">Voir tout</button>
+          </div>
+          <div class="dash-card-body">
+            <div class="alumni-list" id="dash-alumni-list">
+              <div style="text-align:center;padding:2rem;color:var(--sub);font-size:13px;">
+                <div style="font-size:2rem;margin-bottom:8px;">👥</div>
+                Aucun alumni inscrit pour l'instant.<br>La campagne de recrutement démarre cette semaine.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <div class="dash-card-title">Campagnes en cours</div>
+            <button class="btn-sm btn-sm-primary" onclick="showPage('campaigns')">Gérer</button>
+          </div>
+          <div class="dash-card-body">
+            <div id="dash-campaigns-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE: DIRECTORY
+═══════════════════════════════ -->
+<div id="page-directory" class="page">
+  <div class="dir-header">
+    <div class="dir-title">ANNUAIRE MONDIAL DES ALUMNI ISA</div>
+    <div class="dir-sub">Retrouvez tous les anciens étudiants du Master — aucun pays exclu · 40+ pays couverts</div>
+    <div class="search-bar-wrap">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Nom, entreprise, poste..." id="dir-search" oninput="filterDirectory()">
+      </div>
+      <select class="filter-select" id="dir-filter-country" onchange="filterDirectory()">
+        <option value="">🌍 Tous les pays</option>
+        <optgroup label="Europe">
+          <option>France</option><option>Allemagne</option><option>Espagne</option>
+          <option>Italie</option><option>Portugal</option><option>Belgique</option>
+          <option>Pays-Bas</option><option>Suisse</option><option>Royaume-Uni</option>
+          <option>Suède</option><option>Pologne</option>
+        </optgroup>
+        <optgroup label="Afrique">
+          <option>Cameroun</option><option>Sénégal</option><option>Côte d'Ivoire</option>
+          <option>Maroc</option><option>Algérie</option><option>Tunisie</option>
+          <option>Mali</option><option>Guinée</option><option>Congo</option>
+          <option>Madagascar</option><option>Burkina Faso</option>
+          <option>Ghana</option><option>Nigéria</option><option>Afrique du Sud</option>
+        </optgroup>
+        <optgroup label="Asie">
+          <option>Japon</option><option>Corée du Sud</option><option>Chine</option>
+          <option>Inde</option><option>Vietnam</option><option>Thaïlande</option>
+          <option>Qatar</option><option>Émirats Arabes Unis</option>
+        </optgroup>
+        <optgroup label="Amériques">
+          <option>États-Unis</option><option>Canada</option><option>Brésil</option>
+          <option>Colombie</option><option>Mexique</option><option>Argentine</option>
+          <option>Chili</option><option>Pérou</option>
+        </optgroup>
+        <optgroup label="Océanie">
+          <option>Australie</option><option>Nouvelle-Zélande</option>
+        </optgroup>
+      </select>
+      <select class="filter-select" id="dir-filter-promo" onchange="filterDirectory()">
+        <option value="">📅 Toutes promos</option>
+        <option>2024-2026</option><option>2023-2025</option><option>2022-2024</option>
+        <option>2021-2023</option><option>2020-2022</option><option>2019-2021</option>
+        <option>2018-2020</option><option>2017-2019</option><option>2015 et avant</option>
+      </select>
+    </div>
+  </div>
+  <div class="dir-content">
+    <div class="dir-filters">
+      <div class="filter-chip active" onclick="setFilter(this,'')">Tous</div>
+      <div class="filter-chip" onclick="setFilter(this,'sport')">⚽ Sport management</div>
+      <div class="filter-chip" onclick="setFilter(this,'agent')">🤝 Agents sportifs</div>
+      <div class="filter-chip" onclick="setFilter(this,'media')">📺 Médias sportifs</div>
+      <div class="filter-chip" onclick="setFilter(this,'fede')">🏅 Fédérations</div>
+      <div class="filter-chip" onclick="setFilter(this,'marketing')">📣 Marketing sport</div>
+      <div class="filter-chip" onclick="setFilter(this,'evenement')">🎪 Événementiel</div>
+    </div>
+    <div class="dir-grid" id="dir-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE: STAGES (BOURSE AUX STAGES)
+═══════════════════════════════ -->
+<div id="page-stages" class="page">
+  <div class="stages-header">
+    <div class="stages-title">💼 BOURSE AUX STAGES ISA</div>
+    <div class="stages-sub">Les alumni partagent leurs expériences de stage : entreprise, poste et référent contact. Facilitez votre recherche de stage grâce au réseau ISA.</div>
+    <div class="stages-search-bar">
+      <div class="search-input-wrap" style="flex:1;min-width:240px;">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" placeholder="Entreprise, poste, pays..." id="stage-search" oninput="filterStages()">
+      </div>
+      <select class="filter-select" id="stage-filter-pays" onchange="filterStages()">
+        <option value="">🌍 Tous les pays</option>
+        <option>France</option><option>Allemagne</option><option>Espagne</option>
+        <option>Japon</option><option>Corée du Sud</option><option>Chine</option>
+        <option>États-Unis</option><option>Canada</option><option>Brésil</option>
+        <option>Colombie</option><option>Cameroun</option><option>Sénégal</option>
+        <option>Côte d'Ivoire</option><option>Maroc</option><option>Qatar</option>
+        <option>Émirats Arabes Unis</option>
+      </select>
+      <select class="filter-select" id="stage-filter-sector" onchange="filterStages()">
+        <option value="">📂 Tous secteurs</option>
+        <option value="sport">Sport management</option>
+        <option value="agent">Agent sportif</option>
+        <option value="media">Médias sportifs</option>
+        <option value="fede">Fédérations</option>
+        <option value="marketing">Marketing sport</option>
+        <option value="evenement">Événementiel</option>
+      </select>
+    </div>
+  </div>
+  <div class="stages-content">
+    <!-- Comment ça marche -->
+    <div class="stages-howto">
+      <div class="stages-howto-title">💡 Comment fonctionne la bourse aux stages ?</div>
+      <div class="stages-howto-steps">
+        <div class="howto-step">
+          <div class="howto-num">1</div>
+          <div class="howto-text"><strong>Les alumni partagent</strong> leur stage : entreprise, poste, description et coordonnées du référent.</div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-num">2</div>
+          <div class="howto-text"><strong>Les étudiants cherchent</strong> par secteur, pays ou entreprise et identifient des opportunités réelles.</div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-num">3</div>
+          <div class="howto-text"><strong>Contact direct</strong> avec l'alumni référent ou le référent entreprise pour décrocher un stage.</div>
+        </div>
+        <div class="howto-step">
+          <div class="howto-num">4</div>
+          <div class="howto-text"><strong>Vous faites votre stage</strong> et à votre tour vous ajoutez votre expérience pour les suivants !</div>
+        </div>
+      </div>
+    </div>
+    <div class="stages-top">
+      <div class="stages-count" id="stages-count">0 stage référencé</div>
+      <button class="btn-add-stage" onclick="openModalStage()">+ Ajouter mon stage</button>
+    </div>
+    <div class="stages-grid" id="stages-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE: CAMPAIGNS
+═══════════════════════════════ -->
+<div id="page-campaigns" class="page">
+  <div class="camp-header">
+    <div class="camp-title">CAMPAGNES DE RECHERCHE ALUMNI</div>
+    <div class="camp-sub">Mobilisez les anciens étudiants ISA dans le monde entier · Rétro-planning Mars → Mai 2026</div>
+  </div>
+  <div class="camp-content">
+    <!-- Retro-planning banner -->
+    <div class="retro-banner">
+      <div class="retro-banner-title">📅 Avancement du rétro-planning · Semaine en cours : S1 (16-22 mars 2026)</div>
+      <div class="retro-timeline">
+        <div class="retro-step">
+          <div class="retro-dot current">S1</div>
+          <div class="retro-step-label">Identification<br>Base alumni</div>
+          <div class="retro-step-date">16-22 mars</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S2</div>
+          <div class="retro-step-label">Cartographie<br>Segmentation</div>
+          <div class="retro-step-date">23-29 mars</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S3</div>
+          <div class="retro-step-label">Email lancement<br>LinkedIn/Instagram</div>
+          <div class="retro-step-date">30 mars-5 avr</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S4</div>
+          <div class="retro-step-label">Analyse retours<br>1ère relance</div>
+          <div class="retro-step-date">6-12 avr</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S5</div>
+          <div class="retro-step-label">Appels ciblés<br>Webinaire Afrique</div>
+          <div class="retro-step-date">13-19 avr</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S6</div>
+          <div class="retro-step-label">Webinaires Asie<br>& Amériques</div>
+          <div class="retro-step-date">20-26 avr</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S7</div>
+          <div class="retro-step-label">Forum étudiant<br>Table ronde</div>
+          <div class="retro-step-date">27 avr-3 mai</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S8</div>
+          <div class="retro-step-label">JPO virtuelle<br>Live Instagram</div>
+          <div class="retro-step-date">4-10 mai</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S9</div>
+          <div class="retro-step-label">Analyse KPIs<br>Rapport bilan</div>
+          <div class="retro-step-date">11-17 mai</div>
+        </div>
+        <div class="retro-step">
+          <div class="retro-dot">S10</div>
+          <div class="retro-step-label">Newsletter<br>Fidélisation</div>
+          <div class="retro-step-date">18-25 mai</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="camp-top">
+      <div>
+        <div style="font-weight:700;color:var(--navy);font-size:15px;">6 campagnes créées · Phase 1 en cours</div>
+        <div style="font-size:13px;color:var(--sub);">KPI objectif : taux d'ouverture email > 35% · taux de réponse > 30%</div>
+      </div>
+      <button class="btn-create" onclick="openModal()">+ Nouvelle campagne</button>
+    </div>
+    <div class="camp-grid" id="camp-grid"></div>
+  </div>
+</div>
+
+<!-- ─── MODAL: New Campaign ─── -->
+<div class="modal-overlay" id="modal-campaign">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">NOUVELLE CAMPAGNE</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label class="modal-label">Nom de la campagne</label>
+        <input type="text" class="modal-input" placeholder="Ex: Retrouver les alumni Corée 2020-2022">
+      </div>
+      <div>
+        <label class="modal-label">Objectif</label>
+        <textarea class="modal-input" placeholder="Décrivez l'objectif de cette campagne..."></textarea>
+      </div>
+      <div>
+        <label class="modal-label">Pays ciblés</label>
+        <input type="text" class="modal-input" placeholder="Tous pays, ou spécifier: France, Japon, Maroc...">
+      </div>
+      <div>
+        <label class="modal-label">Canal de diffusion</label>
+        <select class="modal-input">
+          <option>LinkedIn + Email</option>
+          <option>Email uniquement</option>
+          <option>Réseaux sociaux (LinkedIn, Instagram, WhatsApp)</option>
+          <option>Multicanal complet</option>
+          <option>Appels téléphoniques</option>
+        </select>
+      </div>
+      <div>
+        <label class="modal-label">Date de lancement</label>
+        <input type="date" class="modal-input">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-modal-submit" onclick="createCampaign()">Lancer la campagne 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODAL: Add Stage ─── -->
+<div class="modal-overlay" id="modal-stage">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">AJOUTER MON STAGE</div>
+      <button class="modal-close" onclick="closeModalStage()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label class="modal-label">Entreprise / Organisation</label>
+        <input type="text" class="modal-input" id="stage-company" placeholder="Ex: FIFA, PSG, Adidas Japan...">
+      </div>
+      <div>
+        <label class="modal-label">Intitulé du poste</label>
+        <input type="text" class="modal-input" id="stage-poste" placeholder="Ex: Assistant Marketing Sport">
+      </div>
+      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <label class="modal-label">Pays</label>
+          <select class="modal-input" id="stage-pays">
+            <option value="">Sélectionner...</option>
+            <option>France</option><option>Allemagne</option><option>Espagne</option>
+            <option>Japon</option><option>Corée du Sud</option><option>Chine</option>
+            <option>États-Unis</option><option>Canada</option><option>Brésil</option>
+            <option>Colombie</option><option>Cameroun</option><option>Sénégal</option>
+            <option>Côte d'Ivoire</option><option>Maroc</option><option>Qatar</option>
+            <option>Émirats Arabes Unis</option><option>Autre</option>
+          </select>
+        </div>
+        <div>
+          <label class="modal-label">Année</label>
+          <select class="modal-input" id="stage-annee">
+            <option>2026</option><option>2025</option><option>2024</option>
+            <option>2023</option><option>2022</option><option>2021</option>
+            <option>2020</option><option>2019</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="modal-label">Secteur</label>
+        <select class="modal-input" id="stage-sector">
+          <option value="sport">Sport management</option>
+          <option value="agent">Agent sportif</option>
+          <option value="media">Médias sportifs</option>
+          <option value="fede">Fédérations / Institutions</option>
+          <option value="marketing">Marketing sport</option>
+          <option value="evenement">Événementiel sportif</option>
+        </select>
+      </div>
+      <div>
+        <label class="modal-label">Description du stage</label>
+        <textarea class="modal-input" id="stage-desc" placeholder="Décrivez vos missions, ce que vous avez appris..." style="min-height:80px;"></textarea>
+      </div>
+      <div style="background:rgba(46,125,50,0.06);border:1px solid rgba(46,125,50,0.2);border-radius:10px;padding:12px;">
+        <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:10px;">👤 RÉFÉRENT — Personne à contacter dans l'entreprise</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label class="modal-label">Nom du référent</label>
+            <input type="text" class="modal-input" id="stage-ref-name" placeholder="Prénom Nom du référent">
+          </div>
+          <div>
+            <label class="modal-label">Poste du référent</label>
+            <input type="text" class="modal-input" id="stage-ref-poste" placeholder="Ex: Directeur Marketing, DRH...">
+          </div>
+          <div>
+            <label class="modal-label">Email du référent (optionnel)</label>
+            <input type="email" class="modal-input" id="stage-ref-email" placeholder="referent@entreprise.com">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" onclick="closeModalStage()">Annuler</button>
+      <button class="btn-modal-submit" onclick="submitStage()">Publier mon stage ✅</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+</div><!-- #app -->
+
+<script>
+// ═══════════════════════════════════════
+// DATA — Alumni vide au lancement
+// (sera rempli par les vrais alumni)
+// ═══════════════════════════════════════
+let ALUMNI = [];
+
+const CAMPAIGNS = [
+  { name:'Alumni Japon — Promo 2019-2021',  status:'active',  desc:'Retrouver les alumni japonais de la promo 2019-2021 perdus de vue. Objectif : inscription sur la plateforme.', targets:['Japon'], reach:0, responses:0, rate:0, date:'01 mars 2026' },
+  { name:'Réseau Afrique Francophone',       status:'active',  desc:"Mobiliser les alumni en Afrique de l'Ouest pour une table ronde digitale. Webinaire prévu S5.", targets:['Cameroun','Sénégal',"Côte d'Ivoire"], reach:0, responses:0, rate:0, date:'15 févr. 2026' },
+  { name:'Ambassadeurs Colombie & Brésil',   status:'planned', desc:'Identifier des alumni ambassadeurs pour renforcer le réseau sud-américain. Lancement S3.', targets:['Colombie','Brésil'], reach:0, responses:0, rate:0, date:'20 mars 2026' },
+  { name:'Alumni France — Promo 2018-2020',  status:'active',  desc:'Reconnecter les diplômés français il y a plus de 5 ans. Email de lancement prévu S3.', targets:['France'], reach:0, responses:0, rate:0, date:'10 févr. 2026' },
+  { name:'Campus World Tour 2026',           status:'draft',   desc:'Campagne multicanale mondiale pour inviter tous les alumni à un événement digital. En préparation.', targets:['Tous pays'], reach:0, responses:0, rate:0, date:'1 avril 2026' },
+  { name:'LinkedIn Worldwide Outreach',      status:'active',  desc:'Campagne LinkedIn ciblant les alumni non encore inscrits sur la plateforme. Tous pays sans exception.', targets:['Tous pays'], reach:0, responses:0, rate:0, date:'01 janv. 2026' },
+];
+
+let STAGES = [];
+
+// ─── STATE ───
+let currentUser = null;
+let activeFilter = '';
+
+// ─── STATS DYNAMIQUES ───
+function updateStats() {
+  const pays = [...new Set(ALUMNI.map(a => a.country))].length;
+  document.getElementById('stat-alumni').textContent = ALUMNI.length;
+  document.getElementById('stat-pays').textContent = pays;
+  document.getElementById('stat-stages').textContent = STAGES.length;
+  if(document.getElementById('dash-kpi-alumni')) {
+    document.getElementById('dash-kpi-alumni').textContent = ALUMNI.length;
+    document.getElementById('dash-kpi-pays').textContent = pays;
+    document.getElementById('dash-kpi-stages').textContent = STAGES.length;
+  }
+}
+
+// ─── NAVIGATION ───
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+  if (page === 'directory') renderDirectory();
+  if (page === 'campaigns') renderCampaigns();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'stages')    renderStages();
+}
+
+// ─── AUTH ───
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='register')));
+  document.getElementById('form-login').classList.toggle('active', tab==='login');
+  document.getElementById('form-register').classList.toggle('active', tab==='register');
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value;
+  doLogin(email.split('@')[0]);
+}
+
+function handleRegister(e) {
+  e.preventDefault();
+  const first   = document.getElementById('reg-first').value;
+  const last    = document.getElementById('reg-last').value;
+  const country = document.getElementById('reg-country').value;
+  const promo   = document.getElementById('reg-promo').value;
+  const job     = document.getElementById('reg-job').value;
+  const sector  = document.getElementById('reg-sector').value;
+  const colors  = ['#1B4F8A','#C0392B','#2E7D32','#E8A317','#6A1B9A','#0891B2','#B71C1C','#E65100','#1565C0','#558B2F','#AD1457','#37474F','#00695C','#4527A0'];
+  const color   = colors[Math.floor(Math.random()*colors.length)];
+  ALUMNI.unshift({ id:Date.now(), first, last, country: country||'Non renseigné', promo: promo||'—', job: job||'Alumni ISA', sector, color, stages:[] });
+  updateStats();
+  doLogin(first + ' ' + last);
+  showToast('✅ Bienvenue dans le réseau ISA, ' + first + ' ! Pensez à ajouter vos stages.');
+}
+
+function demoLogin() { doLogin('Demo Alumni'); }
+
+function doLogin(name) {
+  currentUser = name;
+  document.getElementById('nav-login-btn').style.display = 'none';
+  document.getElementById('nav-logout-btn').style.display = 'inline-block';
+  document.getElementById('nav-dashboard-btn').style.display = 'inline-block';
+  showPage('dashboard');
+  showToast('👋 Bienvenue, ' + name + ' !');
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('nav-login-btn').style.display = 'inline-block';
+  document.getElementById('nav-logout-btn').style.display = 'none';
+  document.getElementById('nav-dashboard-btn').style.display = 'none';
+  showPage('landing');
+  showToast('À bientôt ! 👋');
+}
+
+// ─── DASHBOARD ───
+function renderDashboard() {
+  const name = currentUser || 'Alumni';
+  document.getElementById('dash-username').textContent = name;
+  updateStats();
+
+  // Recent alumni
+  const list = document.getElementById('dash-alumni-list');
+  if (ALUMNI.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:2rem;color:var(--sub);font-size:13px;"><div style="font-size:2rem;margin-bottom:8px;">👥</div>Aucun alumni inscrit pour l'instant.<br>La campagne de recrutement démarre cette semaine.</div>`;
+  } else {
+    list.innerHTML = ALUMNI.slice(0,5).map(a => `
+      <div class="alumni-item">
+        <div class="alumni-avatar" style="background:${a.color}">${a.first[0]}${a.last[0]}</div>
+        <div class="alumni-info">
+          <div class="alumni-name">${a.first} ${a.last}</div>
+          <div class="alumni-meta">${a.job}</div>
+        </div>
+        <span class="alumni-country">${a.country}</span>
+      </div>`).join('');
+  }
+
+  // Campaigns
+  const campList = document.getElementById('dash-campaigns-list');
+  const actives = CAMPAIGNS.filter(c => c.status === 'active').slice(0,4);
+  campList.innerHTML = actives.map(c => `
+    <div class="campaign-item">
+      <div class="campaign-dot" style="background:#22C55E"></div>
+      <div class="campaign-info">
+        <div class="campaign-name">${c.name}</div>
+        <div class="campaign-meta">0 contactés · Phase 1 en cours</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <span style="font-size:11px;font-weight:700;color:var(--sub)">S1</span>
+    </div>`).join('');
+}
+
+// ─── DIRECTORY ───
+let activeFilter2 = '';
+
+function renderDirectory(data) {
+  const alumni = data !== undefined ? data : ALUMNI;
+  const grid = document.getElementById('dir-grid');
+  if (alumni.length === 0) {
+    grid.innerHTML = `<div class="dir-empty" style="grid-column:1/-1">
+      <div class="dir-empty-icon">🌍</div>
+      <div class="dir-empty-title">Aucun alumni inscrit pour l'instant</div>
+      <div class="dir-empty-desc">La campagne de recrutement alumni est en cours (Mars 2026). Les premiers membres rejoindront bientôt le réseau.<br><br>
+      <button class="btn-hero-primary" style="margin:0 auto;display:inline-flex;" onclick="showPage('auth')">✨ Soyez le premier à rejoindre</button></div>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = alumni.map(a => {
+    const alumniStages = STAGES.filter(s => s.alumniId === a.id);
+    const stageTag = alumniStages.length > 0 ? `<span class="tag stage">💼 ${alumniStages.length} stage${alumniStages.length>1?'s':''}</span>` : '';
+    const stageInfo = alumniStages.length > 0 ? `<div class="dir-stage-info">💼 <strong>${alumniStages[0].company}</strong> — ${alumniStages[0].poste}</div>` : '';
+    return `
+    <div class="dir-card">
+      <div class="dir-card-banner" style="background:linear-gradient(135deg,${a.color},${a.color}88)"></div>
+      <div class="dir-card-body">
+        <div class="dir-avatar" style="background:${a.color}">${a.first[0]}${a.last[0]}</div>
+        <div class="dir-name">${a.first} ${a.last}</div>
+        <div class="dir-role">${a.job}</div>
+        <div class="dir-tags">
+          <span class="tag country">${a.country}</span>
+          <span class="tag promo">${a.promo}</span>
+          ${stageTag}
+        </div>
+        ${stageInfo}
+      </div>
+      <div class="dir-card-footer">
+        <button class="connect-btn" onclick="showToast('Message envoyé à ${a.first} !')">Contacter</button>
+        <div style="font-size:11px;color:var(--sub);">${a.promo}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterDirectory() {
+  const search  = document.getElementById('dir-search').value.toLowerCase();
+  const country = document.getElementById('dir-filter-country').value;
+  const promo   = document.getElementById('dir-filter-promo').value;
+  let filtered  = ALUMNI.filter(a => {
+    const matchSearch  = !search  || (a.first+' '+a.last+' '+a.job).toLowerCase().includes(search);
+    const matchCountry = !country || a.country === country;
+    const matchPromo   = !promo   || a.promo === promo;
+    const matchSector  = !activeFilter2 || a.sector === activeFilter2;
+    return matchSearch && matchCountry && matchPromo && matchSector;
+  });
+  renderDirectory(filtered);
+}
+
+function setFilter(el, sector) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  activeFilter2 = sector;
+  filterDirectory();
+}
+
+// ─── STAGES ───
+function renderStages(data) {
+  const stages = data !== undefined ? data : STAGES;
+  const grid = document.getElementById('stages-grid');
+  const count = document.getElementById('stages-count');
+  count.textContent = stages.length + ' stage' + (stages.length > 1 ? 's' : '') + ' référencé' + (stages.length > 1 ? 's' : '');
+
+  if (stages.length === 0) {
+    grid.innerHTML = `<div class="stages-empty" style="grid-column:1/-1">
+      <div class="stages-empty-icon">💼</div>
+      <div class="stages-empty-title">Aucun stage référencé pour l'instant</div>
+      <div class="stages-empty-desc">La bourse aux stages se construira avec les alumni inscrits.<br>
+      Si vous avez fait un stage dans le sport, <strong>partagez votre expérience</strong> pour aider les futurs étudiants ISA à trouver des opportunités !<br><br>
+      <button class="btn-add-stage" style="margin:1rem auto;display:inline-flex;" onclick="openModalStage()">+ Ajouter mon premier stage</button></div>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = stages.map(s => {
+    const alumni = ALUMNI.find(a => a.id === s.alumniId);
+    const alumniName = alumni ? alumni.first + ' ' + alumni.last : 'Alumni ISA';
+    const alumniColor = alumni ? alumni.color : '#1B4F8A';
+    const sectorLabels = {sport:'Sport management',agent:'Agent sportif',media:'Médias sportifs',fede:'Fédérations',marketing:'Marketing sport',evenement:'Événementiel'};
+    return `
+    <div class="stage-card">
+      <div class="stage-card-header">
+        <div class="stage-company">${s.company}</div>
+        <div class="stage-poste">${s.poste}</div>
+        <div class="stage-meta">
+          <span class="stage-tag pays">🌍 ${s.pays}</span>
+          <span class="stage-tag annee">📅 ${s.annee}</span>
+          <span class="stage-tag sector">⚽ ${sectorLabels[s.sector]||s.sector}</span>
+        </div>
+      </div>
+      <div class="stage-card-body">
+        ${s.desc ? `<div class="stage-desc">${s.desc}</div>` : ''}
+        <div class="stage-referent-box">
+          <div class="stage-referent-label">👤 Référent entreprise</div>
+          <div class="stage-referent-info">
+            <div class="stage-referent-avatar" style="background:${alumniColor}">${s.refName ? s.refName[0] : '?'}</div>
+            <div>
+              <div class="stage-referent-name">${s.refName || 'Référent non renseigné'}</div>
+              <div class="stage-referent-sub">${s.refPoste || ''} ${s.refEmail ? '· ' + s.refEmail : ''}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-card-footer">
+        <span class="stage-alumni-link" onclick="showToast('Profil de ${alumniName} →')">Partagé par ${alumniName}</span>
+        <button class="btn-contact-referent" onclick="showToast('Contact : ${s.refName || 'référent'} — ${s.refEmail || 'email non renseigné'}')">Contacter le référent →</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterStages() {
+  const search = document.getElementById('stage-search').value.toLowerCase();
+  const pays   = document.getElementById('stage-filter-pays').value;
+  const sector = document.getElementById('stage-filter-sector').value;
+  let filtered = STAGES.filter(s => {
+    const matchSearch = !search || (s.company+' '+s.poste+' '+s.pays).toLowerCase().includes(search);
+    const matchPays   = !pays   || s.pays === pays;
+    const matchSector = !sector || s.sector === sector;
+    return matchSearch && matchPays && matchSector;
+  });
+  renderStages(filtered);
+}
+
+// ─── CAMPAIGNS ───
+function renderCampaigns() {
+  const grid = document.getElementById('camp-grid');
+  grid.innerHTML = CAMPAIGNS.map(c => `
+    <div class="camp-card">
+      <div class="camp-card-top">
+        <div class="camp-card-head">
+          <div class="camp-name">${c.name}</div>
+          <span class="status-badge ${c.status==='active'?'status-active':c.status==='draft'?'status-draft':'status-planned'}">
+            ${c.status==='active'?'● Actif':c.status==='draft'?'Brouillon':'Planifié'}
+          </span>
+        </div>
+        <div class="camp-desc">${c.desc}</div>
+        <div class="camp-targets">${c.targets.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="camp-card-stats">
+        <div class="cstat"><div class="cstat-val">—</div><div class="cstat-label">Contactés</div></div>
+        <div class="cstat"><div class="cstat-val">—</div><div class="cstat-label">Réponses</div></div>
+        <div class="cstat"><div class="cstat-val">—</div><div class="cstat-label">Taux</div></div>
+      </div>
+      <div class="camp-card-footer">
+        <span class="camp-date">📅 ${c.date}</span>
+        <button class="btn-camp btn-camp-blue" onclick="showToast('Campagne : ${c.name}')">Voir détails →</button>
+      </div>
+    </div>`).join('');
+}
+
+// ─── MODALS ───
+function openModal()      { document.getElementById('modal-campaign').classList.add('open'); }
+function closeModal()     { document.getElementById('modal-campaign').classList.remove('open'); }
+function openModalStage() { document.getElementById('modal-stage').classList.add('open'); }
+function closeModalStage(){ document.getElementById('modal-stage').classList.remove('open'); }
+
+function createCampaign() {
+  closeModal();
+  CAMPAIGNS.unshift({ name:'Nouvelle campagne', status:'active', desc:'Campagne en cours de création.', targets:['Tous pays'], reach:0, responses:0, rate:0, date:'16 mars 2026' });
+  renderCampaigns();
+  showToast('🚀 Campagne créée et lancée !');
+}
+
+function submitStage() {
+  const company  = document.getElementById('stage-company').value.trim();
+  const poste    = document.getElementById('stage-poste').value.trim();
+  const pays     = document.getElementById('stage-pays').value;
+  const annee    = document.getElementById('stage-annee').value;
+  const sector   = document.getElementById('stage-sector').value;
+  const desc     = document.getElementById('stage-desc').value.trim();
+  const refName  = document.getElementById('stage-ref-name').value.trim();
+  const refPoste = document.getElementById('stage-ref-poste').value.trim();
+  const refEmail = document.getElementById('stage-ref-email').value.trim();
+
+  if (!company || !poste) { showToast('⚠️ Veuillez renseigner l\'entreprise et le poste.'); return; }
+
+  // Find current user's alumni record
+  const alumni = ALUMNI.find(a => (a.first + ' ' + a.last) === currentUser);
+  const alumniId = alumni ? alumni.id : null;
+
+  STAGES.unshift({ id:Date.now(), alumniId, company, poste, pays: pays||'Non renseigné', annee, sector, desc, refName, refPoste, refEmail });
+  updateStats();
+  closeModalStage();
+  renderStages();
+  showToast('✅ Stage ajouté ! Merci de contribuer à la bourse aux stages ISA.');
+
+  // Clear form
+  ['stage-company','stage-poste','stage-desc','stage-ref-name','stage-ref-poste','stage-ref-email'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.value = '';
+  });
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ─── INIT ───
+renderDirectory();
+renderCampaigns();
+renderStages();
+updateStats();
+</script>
+</body>
+</html>
